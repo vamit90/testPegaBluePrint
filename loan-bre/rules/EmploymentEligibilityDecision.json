@@ -1,0 +1,91 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input-node",
+      "name": "Request",
+      "type": "inputNode",
+      "position": { "x": 100, "y": 150 }
+    },
+    {
+      "id": "table-employment",
+      "name": "EmploymentEligibilityDecision",
+      "type": "decisionTableNode",
+      "position": { "x": 380, "y": 150 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          {
+            "id": "in-emp-type",
+            "name": "Employment Type",
+            "field": "employmentType"
+          },
+          {
+            "id": "in-salary-mode",
+            "name": "Salary Mode",
+            "field": "salaryMode"
+          },
+          {
+            "id": "in-total-exp",
+            "name": "Total Employment Years",
+            "field": "totalEmploymentYears"
+          },
+          {
+            "id": "in-curr-exp",
+            "name": "Current Employment Years",
+            "field": "currentEmploymentYears"
+          },
+          {
+            "id": "in-confirmed",
+            "name": "Confirmed Employee",
+            "field": "confirmedEmployee"
+          },
+          {
+            "id": "in-education",
+            "name": "Education",
+            "field": "education"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out-emp-eligible",
+            "name": "Employment Eligible",
+            "field": "employmentAssessment.employmentEligible"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "rule-1-eligible",
+            "in-emp-type": "'SALARIED'",
+            "in-salary-mode": "!= 'CASH'",
+            "in-total-exp": ">= 2",
+            "in-curr-exp": ">= 1",
+            "in-confirmed": "true",
+            "in-education": "'GRADUATE', 'ITI_DIPLOMA', 'TECHNICAL_DIPLOMA'",
+            "out-emp-eligible": "true"
+          },
+          {
+            "_id": "rule-2-fallback",
+            "in-emp-type": "",
+            "in-salary-mode": "",
+            "in-total-exp": "",
+            "in-curr-exp": "",
+            "in-confirmed": "",
+            "in-education": "",
+            "out-emp-eligible": "false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-node",
+      "name": "Response",
+      "type": "outputNode",
+      "position": { "x": 680, "y": 150 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input-node", "targetId": "table-employment" },
+    { "id": "e2", "sourceId": "table-employment", "targetId": "output-node" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input-node",
+      "name": "Request",
+      "type": "inputNode",
+      "position": { "x": 100, "y": 100 }
+    },
+    {
+      "id": "expr-node",
+      "name": "IncomeCalculationDecision",
+      "type": "expressionNode",
+      "position": { "x": 350, "y": 100 },
+      "content": {
+        "expressions": [
+          {
+            "id": "expr-1",
+            "key": "appraisedIncome",
+            "value": "netSalary + (avg3MonthIncentive * 0.5) + ((annualBonus / 12) * 0.5) + (fixedReimbursement * 0.5)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-node",
+      "name": "Response",
+      "type": "outputNode",
+      "position": { "x": 600, "y": 100 }
+    }
+  ],
+  "edges": [
+    { "id": "edge-1", "sourceId": "input-node", "targetId": "expr-node" },
+    { "id": "edge-2", "sourceId": "expr-node", "targetId": "output-node" }
+  ]
+}

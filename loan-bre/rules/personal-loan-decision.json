@@ -1,0 +1,128 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input-node",
+      "name": "Request",
+      "type": "inputNode",
+      "position": { "x": 80, "y": 260 }
+    },
+    {
+      "id": "dep-company",
+      "name": "companyCategory",
+      "type": "decisionNode",
+      "position": { "x": 320, "y": 80 },
+      "content": {
+        "key": "CompanyCategoryDecision"
+      }
+    },
+    {
+      "id": "dep-income",
+      "name": "incomeAssessment",
+      "type": "decisionNode",
+      "position": { "x": 320, "y": 200 },
+      "content": {
+        "key": "IncomeCalculationDecision"
+      }
+    },
+    {
+      "id": "dep-employment",
+      "name": "employmentAssessment",
+      "type": "decisionNode",
+      "position": { "x": 320, "y": 320 },
+      "content": {
+        "key": "EmploymentEligibilityDecision"
+      }
+    },
+    {
+      "id": "dep-foir",
+      "name": "foirAssessment",
+      "type": "decisionNode",
+      "position": { "x": 320, "y": 440 },
+      "content": {
+        "key": "FOIRAssessmentDecision"
+      }
+    },
+    {
+      "id": "table-loan-decision",
+      "name": "PersonalLoanDecision",
+      "type": "decisionTableNode",
+      "position": { "x": 620, "y": 260 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          {
+            "id": "in-emp",
+            "name": "Employment Eligible",
+            "field": "employmentAssessment.employmentEligible"
+          },
+          {
+            "id": "in-foir",
+            "name": "FOIR Eligible",
+            "field": "foirAssessment.foirEligible"
+          },
+          {
+            "id": "in-telepd",
+            "name": "Tele PD Completed",
+            "field": "telePdCompleted"
+          },
+          {
+            "id": "in-amount",
+            "name": "Loan Amount",
+            "field": "loanAmount"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out-decision",
+            "name": "Decision",
+            "field": "decision"
+          },
+          {
+            "id": "out-reason",
+            "name": "Reason Code",
+            "field": "reasonCode"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "rule-approve",
+            "in-emp": "true",
+            "in-foir": "true",
+            "in-telepd": "true",
+            "in-amount": "[50000..10000000]",
+            "out-decision": "'APPROVED'",
+            "out-reason": "'POLICY_PASS'"
+          },
+          {
+            "_id": "rule-decline-fallback",
+            "in-emp": "",
+            "in-foir": "",
+            "in-telepd": "",
+            "in-amount": "",
+            "out-decision": "'DECLINED'",
+            "out-reason": "'POLICY_FAIL'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-node",
+      "name": "Response",
+      "type": "outputNode",
+      "position": { "x": 920, "y": 260 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input-node", "targetId": "dep-company" },
+    { "id": "e2", "sourceId": "input-node", "targetId": "dep-income" },
+    { "id": "e3", "sourceId": "input-node", "targetId": "dep-employment" },
+    { "id": "e4", "sourceId": "input-node", "targetId": "dep-foir" },
+    { "id": "e5", "sourceId": "input-node", "targetId": "table-loan-decision" },
+    { "id": "e6", "sourceId": "dep-company", "targetId": "table-loan-decision" },
+    { "id": "e7", "sourceId": "dep-income", "targetId": "table-loan-decision" },
+    { "id": "e8", "sourceId": "dep-employment", "targetId": "table-loan-decision" },
+    { "id": "e9", "sourceId": "dep-foir", "targetId": "table-loan-decision" },
+    { "id": "e10", "sourceId": "table-loan-decision", "targetId": "output-node" }
+  ]
+}

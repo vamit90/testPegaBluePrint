@@ -1,0 +1,197 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input-node",
+      "name": "Request",
+      "type": "inputNode",
+      "position": { "x": 100, "y": 240 }
+    },
+    {
+      "id": "table-company-category",
+      "name": "CompanyCategoryDecision",
+      "type": "decisionTableNode",
+      "position": { "x": 400, "y": 240 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          {
+            "id": "in-rating",
+            "name": "Credit Rating",
+            "field": "creditRating"
+          },
+          {
+            "id": "in-f500",
+            "name": "Is Fortune 500",
+            "field": "isFortune500"
+          },
+          {
+            "id": "in-turnover",
+            "name": "Turnover",
+            "field": "turnover"
+          },
+          {
+            "id": "in-profitable",
+            "name": "Is Profitable",
+            "field": "isProfitable"
+          },
+          {
+            "id": "in-sub-super-a",
+            "name": "Subsidiary of Super Cat A",
+            "field": "isSubsidiaryOfSuperCatA"
+          },
+          {
+            "id": "in-sub-cat-a",
+            "name": "Subsidiary of Cat A",
+            "field": "isSubsidiaryOfCatA"
+          },
+          {
+            "id": "in-age",
+            "name": "Company Age",
+            "field": "companyAge"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out-category",
+            "name": "Company Category",
+            "field": "companyCategory.companyCategory"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "rule-super-a-1",
+            "in-rating": "'AAA'",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'SUPER_CAT_A'"
+          },
+          {
+            "_id": "rule-super-a-2",
+            "in-rating": "",
+            "in-f500": "true",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'SUPER_CAT_A'"
+          },
+          {
+            "_id": "rule-cat-a-1",
+            "in-rating": "'AA+', 'AA', 'AA-'",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_A'"
+          },
+          {
+            "_id": "rule-cat-a-2",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": ">= 1000",
+            "in-profitable": "true",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_A'"
+          },
+          {
+            "_id": "rule-cat-a-3",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "true",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_A'"
+          },
+          {
+            "_id": "rule-cat-b-1",
+            "in-rating": "'A+', 'A', 'A-', 'BBB+', 'BBB', 'BBB-'",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_B'"
+          },
+          {
+            "_id": "rule-cat-b-2",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": ">= 300",
+            "in-profitable": "true",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_B'"
+          },
+          {
+            "_id": "rule-cat-b-3",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "true",
+            "in-age": "",
+            "out-category": "'CAT_B'"
+          },
+          {
+            "_id": "rule-cat-c",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": ">= 100",
+            "in-profitable": "true",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'CAT_C'"
+          },
+          {
+            "_id": "rule-cat-d",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": ">= 5",
+            "out-category": "'CAT_D'"
+          },
+          {
+            "_id": "rule-fallback",
+            "in-rating": "",
+            "in-f500": "",
+            "in-turnover": "",
+            "in-profitable": "",
+            "in-sub-super-a": "",
+            "in-sub-cat-a": "",
+            "in-age": "",
+            "out-category": "'UNCLASSIFIED'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-node",
+      "name": "Response",
+      "type": "outputNode",
+      "position": { "x": 720, "y": 240 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input-node", "targetId": "table-company-category" },
+    { "id": "e2", "sourceId": "table-company-category", "targetId": "output-node" }
+  ]
+}

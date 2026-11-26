@@ -1,0 +1,84 @@
+{
+  "contentType": "application/vnd.gorules.decision",
+  "nodes": [
+    {
+      "id": "input-node",
+      "name": "Request",
+      "type": "inputNode",
+      "position": { "x": 100, "y": 150 }
+    },
+    {
+      "id": "table-foir",
+      "name": "FOIRAssessmentDecision",
+      "type": "decisionTableNode",
+      "position": { "x": 380, "y": 150 },
+      "content": {
+        "hitPolicy": "first",
+        "inputs": [
+          {
+            "id": "in-income",
+            "name": "Appraised Income",
+            "field": "appraisedIncome"
+          },
+          {
+            "id": "in-foir",
+            "name": "FOIR",
+            "field": "foir"
+          },
+          {
+            "id": "in-insr",
+            "name": "INSR",
+            "field": "insr"
+          }
+        ],
+        "outputs": [
+          {
+            "id": "out-foir-eligible",
+            "name": "FOIR Eligible",
+            "field": "foirAssessment.foirEligible"
+          }
+        ],
+        "rules": [
+          {
+            "_id": "rule-1-low-income",
+            "in-income": "< 50000",
+            "in-foir": "<= 55",
+            "in-insr": "<= 80",
+            "out-foir-eligible": "true"
+          },
+          {
+            "_id": "rule-2-mid-income",
+            "in-income": "[50000..100000]",
+            "in-foir": "<= 65",
+            "in-insr": "",
+            "out-foir-eligible": "true"
+          },
+          {
+            "_id": "rule-3-high-income",
+            "in-income": "> 100000",
+            "in-foir": "<= 70",
+            "in-insr": "",
+            "out-foir-eligible": "true"
+          },
+          {
+            "_id": "rule-4-fallback",
+            "in-income": "",
+            "in-foir": "",
+            "in-insr": "",
+            "out-foir-eligible": "false"
+          }
+        ]
+      }
+    },
+    {
+      "id": "output-node",
+      "name": "Response",
+      "type": "outputNode",
+      "position": { "x": 680, "y": 150 }
+    }
+  ],
+  "edges": [
+    { "id": "e1", "sourceId": "input-node", "targetId": "table-foir" },
+    { "id": "e2", "sourceId": "table-foir", "targetId": "output-node" }
+  ]
+}
